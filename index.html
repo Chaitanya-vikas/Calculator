@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Real Life Calculator</title>
+    <style>
+        body {
+            background-color: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+        .calculator {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            max-width: 320px;
+            margin: auto;
+            margin-top: 100px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 5px 5px 10px 5px black;
+            border: rgb(98, 98, 236) solid 2px;
+            background:linear-gradient(45deg,blue,gray);
+        }
+        .button {
+            height: 80px;
+            border: 1px solid #999;
+            background-color: #e6e6e6;
+            text-align: center;
+            line-height: 80px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+            border-radius: 10px;
+            transition: background-color 0.3s ease;
+        }
+        .button:hover {
+            background-color: #d4d4d4;
+        }
+        .num:hover{
+            background-color: rgb(113, 113, 230);
+            color: white;
+            color-interpolation-filters: inherit;
+        }
+        .input {
+            grid-column: span 4;
+            height: 80px;
+            border: 3px solid black;
+            background-color: white ;
+            filter:blur(1px)
+            text-align: right;
+            line-height: 80px;
+            font-size: 24px;
+            padding-right: 10px;
+            color: #333;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            border-bottom-left-radius: 5px ;
+            border-bottom-right-radius: 5px ;
+        }
+        .operator {
+            background-color: #007BFF;
+            color: #fff;
+        }
+        .clear, .delete {
+            background-color: #ff0000;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div  id="input" class="input"></div>
+        <div class="button clear">C</div>
+        <div class="button delete">Del</div>
+        <div class="button operator">%</div>
+        <div class="button operator">/</div>
+        <div class="button num">7</div>
+        <div class="button num">8</div>
+        <div class="button num">9</div>
+        <div class="button operator">*</div>
+        <div class="button num">4</div>
+        <div class="button num">5</div>
+        <div class="button num">6</div>
+        <div class="button operator">-</div>
+        <div class="button num">1</div>
+        <div class="button num">2</div>
+        <div class="button num">3</div>
+        <div class="button operator">+</div>
+        <div class="button num">0</div>
+        <div></div>
+        <div class="button">.</div>
+        <div class="button operator">=</div>
+        
+    </div>
+    <script>
+        var buttons = Array.from(document.getElementsByClassName('button'));
+        buttons.map( button => {
+            button.addEventListener('click', (e) => {
+                if(e.target.innerText === '=') {
+                    try {
+                        document.getElementById('input').innerText = eval(document.getElementById('input').innerText);
+                    } catch {
+                        document.getElementById('input').innerText = "Error";
+                    }
+                } else if(e.target.innerText === 'C') {
+                    document.getElementById('input').innerText = '';
+                } else if(e.target.innerText === 'Del') {
+                    document.getElementById('input').innerText = document.getElementById('input').innerText.slice(0, -1);
+                } else {
+                    document.getElementById('input').innerText += e.target.innerText;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
